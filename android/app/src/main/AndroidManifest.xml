@@ -1,0 +1,132 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ================================================== -->
+    <!-- MOBILEFITNESS - PERMISOS DE ANDROID                 -->
+    <!-- ================================================== -->
+
+    <!-- Conexion a Internet para Firebase y Cloudinary -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Comprobar el estado de la conexion -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Camara inteligente para detectar movimientos -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Reconocimiento de actividad fisica y pasos -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Notificaciones en Android 13 y superiores -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Restaurar recordatorios al reiniciar el dispositivo -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Vibracion de notificaciones -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+
+    <!-- ================================================== -->
+    <!-- CARACTERISTICAS OPCIONALES DEL DISPOSITIVO           -->
+    <!-- ================================================== -->
+
+    <!-- Permitir instalar la aplicacion sin camara -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Camara frontal opcional -->
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+
+    <!-- Enfoque automatico opcional -->
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- Sensor contador de pasos opcional -->
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+
+    <!-- Sensor detector de pasos opcional -->
+    <uses-feature android:name="android.hardware.sensor.stepdetector" android:required="false" />
+
+
+    <!-- ================================================== -->
+    <!-- CONFIGURACION PRINCIPAL DE MOBILEFITNESS             -->
+    <!-- ================================================== -->
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /><application android:label="MobileFitness" android:name="${applicationName}" android:icon="@mipmap/ic_launcher">
+
+
+        <!-- ACTIVIDAD PRINCIPAL DE FLUTTER -->
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity="" android:theme="@style/LaunchTheme" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:windowSoftInputMode="adjustResize">
+
+            <!-- Tema normal de Flutter -->
+
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
+
+            <!-- Permitir abrir MobileFitness desde Android -->
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+
+        <!-- ================================================== -->
+        <!-- NOTIFICACIONES LOCALES                             -->
+        <!-- ================================================== -->
+
+        <!-- Mostrar notificaciones programadas -->
+
+        <receiver android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" android:exported="false" />
+
+
+        <!-- Restaurar notificaciones despues de un reinicio -->
+
+        <receiver android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver" android:exported="false">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+
+            </intent-filter>
+
+        </receiver>
+
+
+        <!-- ================================================== -->
+        <!-- CONFIGURACION INTERNA DE FLUTTER                    -->
+        <!-- ================================================== -->
+
+        <!-- No eliminar esta configuracion -->
+
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+
+    <receiver android:name="com.mobilefitness.mobile_fitness.HydrationWidgetProvider" android:exported="false" android:label="Hidratacion MobileFitness"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/mf_hydration_widget_info" /></receiver></application>
+
+
+    <!-- ================================================== -->
+    <!-- COMPATIBILIDAD CON PROCESAMIENTO DE TEXTO            -->
+    <!-- ================================================== -->
+
+    <queries>
+
+        <intent>
+
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+
+            <data android:mimeType="text/plain" />
+
+        </intent>
+
+    </queries>
+
+</manifest>
